@@ -287,3 +287,21 @@ MODEL_PATH = PROJECT_ROOT / "models" / "customer_churn_pytorch.pth"
 torch.save(model.state_dict(), MODEL_PATH)
 
 print("PyTorch model saved:", MODEL_PATH)
+
+# Load the saved model
+loaded_model = ShopSenseChurnModel()
+
+loaded_model.load_state_dict(
+    torch.load(MODEL_PATH, weights_only=True)
+)
+
+loaded_model.eval()
+
+# Make predictions
+with torch.no_grad():
+    predictions = torch.sigmoid(
+        loaded_model(X_test_tensor[:5])
+    )
+
+print("Customer Purchase Probabilities:")
+print(predictions)

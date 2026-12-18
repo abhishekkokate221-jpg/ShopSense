@@ -137,17 +137,3 @@ for _, row in rules.iterrows():
     print(f"Lift: {row['lift']:.4f}")
 
 
-# Save frequent itemsets
-frequent_itemsets.to_csv(
-    "data/processed/frequent_itemsets.csv",
-    index=False
-)
-
-# Save association rules
-rules.to_csv(
-    "data/processed/association_rules.csv",
-    index=False
-)
-
-print("\nMarket Basket Analysis completed.")
-print("Frequent itemsets and association rules saved.")
