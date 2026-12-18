@@ -47,25 +47,30 @@ class CustomerData(BaseModel):
     Recency: float
     Frequency: float
     Monetary: float
-
-
-# Churn prediction endpoint
-@app.post("/predict/churn")
-def predict_churn(data: CustomerData):
+    Average_Order_Value: float
+    Purchase_Diversity: int
+# Repeat-purchase prediction endpoint
+@app.post("/predict/repeat-purchase")
+def predict_repeat_purchase(data: CustomerData):
 
     customer = [[
         data.Recency,
         data.Frequency,
-        data.Monetary
+        data.Monetary,
+        data.Average_Order_Value,
+        data.Purchase_Diversity
     ]]
 
     prediction = churn_model.predict(customer)[0]
+    probability = churn_model.predict_proba(customer)[0][1]
 
     return {
-        "churn_prediction": int(prediction),
+        "repeat_purchase_prediction": int(prediction),
+        "repeat_purchase_probability": round(float(probability), 4),
         "result": "Likely to Purchase Again" if prediction == 1
                   else "Unlikely to Purchase Again"
     }
+
 
 
 # Review input structure

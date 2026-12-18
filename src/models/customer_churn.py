@@ -27,7 +27,13 @@ print("last purchasse date:",
 # find unique order
 orders = df.loc[
     df["order_status"] == "delivered",
-    ["order_id", "customer_unique_id", "order_purchase_timestamp","price"]
+    [
+        "order_id",
+        "customer_unique_id",
+        "order_purchase_timestamp",
+        "price",
+        "product_category_name"
+    ]
 ].copy()
 
 print("Rows after filtering:", len(orders))
@@ -111,9 +117,6 @@ print(cutoff_dates)
 
 # Store customer snapshots
 all_snapshots = []
-for cutoff_date in cutoff_dates:
-
-    print("Processing cutoff:", cutoff_date)
 
 for cutoff_date in cutoff_dates:
 
@@ -143,6 +146,10 @@ for cutoff_date in cutoff_dates:
     print("Future orders:", len(future_orders))
 
     # Calculate historical customer features
+    order_values = historical_orders.groupby(
+        ["customer_unique_id", "order_id"]
+    )["price"].sum().reset_index(name="Order_Value")
+
     snapshot = historical_orders.groupby(
         "customer_unique_id"
     ).agg(
@@ -151,8 +158,17 @@ for cutoff_date in cutoff_dates:
             lambda x: (cutoff_date - x.max()).days
         ),
         Frequency=("order_id", "nunique"),
-        Monetary=("price", "sum")
+        Monetary=("price", "sum"),
+        Purchase_Diversity=("product_category_name", "nunique")
     ).reset_index()
+
+    average_order_values = order_values.groupby(
+        "customer_unique_id"
+    )["Order_Value"].mean()
+
+    snapshot["Average_Order_Value"] = snapshot[
+        "customer_unique_id"
+    ].map(average_order_values)
     print(snapshot.head().to_string())
     print(snapshot.shape)
 
@@ -223,11 +239,23 @@ test_data = churn_data[
 
 # Select model features
 X_train = train_data[
-    ["Recency", "Frequency", "Monetary"]
+    [
+        "Recency",
+        "Frequency",
+        "Monetary",
+        "Average_Order_Value",
+        "Purchase_Diversity"
+    ]
 ]
 
 X_test = test_data[
-    ["Recency", "Frequency", "Monetary"]
+    [
+        "Recency",
+        "Frequency",
+        "Monetary",
+        "Average_Order_Value",
+        "Purchase_Diversity"
+    ]
 ]
 
 # Select target
@@ -255,31 +283,7 @@ print(test_data["Cutoff_Date"].min(),
       test_data["Cutoff_Date"].max())
 
 
-# create a logestic regration pipline
-logistic_model=Pipeline([
-    ("scaler",StandardScaler()),
-      ("model",LogisticRegression(
-        class_weight="balanced",
-        max_iter=1000,
-        random_state=23
-    ))
-])
-# train the model
-logistic_model.fit(X_train,y_train)
-print("Logestic regration trainig complte")
-# make prediction
-y_pred=logistic_model.predict(X_test)
-# predictve probilties for positive class
-y_prob=logistic_model.predict_proba(X_test)[:,1]
 
-print("\nClassification Report:")
-print(classification_report(y_test, y_pred, zero_division=0))
-
-print("\nConfusion Matrix:")
-print(confusion_matrix(y_test, y_pred))
-
-print("\nAverage Precision (PR-AUC):")
-print(average_precision_score(y_test, y_prob))
 
 
 print("Churn dataset shape:", churn_data.shape)
@@ -341,7 +345,6 @@ print("random forest trainig complete")
 
 
 # make the predication
-rf_model.fit(X_train,y_train)
 # predict customer classes
 rf_pred=rf_model.predict(X_test)
 # predict probalbilties of repet purchase
