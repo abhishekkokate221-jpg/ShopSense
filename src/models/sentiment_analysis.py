@@ -27,6 +27,39 @@ df["Sentiment"] = df["review_score"].apply(
 df = df.dropna(subset=["Sentiment"])
 
 df["Sentiment"] = df["Sentiment"].astype(int)
+# Convert sentiment values into readable labels
+df["Sentiment_Label"] = df["Sentiment"].map({
+    1: "Positive",
+    0: "Negative"
+})
+
+# Export sentiment dataset for Power BI
+PROCESSED_PATH = PROJECT_ROOT / "data" / "processed"
+PROCESSED_PATH.mkdir(parents=True, exist_ok=True)
+
+export_columns = [
+    "review_id",
+    "order_id",
+    "review_score",
+    "review_comment_message",
+    "Sentiment",
+    "Sentiment_Label"
+]
+
+# Include review dates if available
+for col in ["review_creation_date", "review_answer_timestamp"]:
+    if col in df.columns:
+        export_columns.append(col)
+
+sentiment_export = df[export_columns].copy()
+
+sentiment_export.to_csv(
+    PROCESSED_PATH / "sentiment_reviews.csv",
+    index=False
+)
+
+print("Power BI sentiment dataset exported successfully.")
+print("Exported Shape:", sentiment_export.shape)
 
 print("Prepared Dataset:", df.shape)
 print("\nSentiment Distribution:")

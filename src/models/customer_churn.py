@@ -311,6 +311,29 @@ logistic_model = Pipeline([
 ])
 
 logistic_model.fit(X_train, y_train)
+# Export Logistic Regression Feature Importance
+
+feature_importance = pd.DataFrame({
+    "Feature": X_train.columns,
+    "Coefficient": logistic_model.named_steps["model"].coef_[0]
+})
+
+feature_importance["Importance"] = (
+    feature_importance["Coefficient"].abs()
+)
+
+feature_importance = feature_importance.sort_values(
+    by="Importance",
+    ascending=False
+)
+
+feature_importance.to_csv(
+    "data/processed/churn_feature_importance.csv",
+    index=False
+)
+
+print("\nChurn Feature Importance:")
+print(feature_importance)
 
 print("Logistic Regression training completed.")
 
