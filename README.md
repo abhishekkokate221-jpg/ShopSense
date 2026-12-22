@@ -1,183 +1,366 @@
 # ShopSense – E-Commerce Analytics & Machine Learning Platform
 
-An end-to-end e-commerce analytics and machine learning project built using the Brazilian Olist E-Commerce dataset. ShopSense transforms raw e-commerce data into actionable business insights through SQL analytics, Python, machine learning, NLP, FastAPI, and Power BI.
+**An end-to-end Data Science and Machine Learning project transforming e-commerce data into actionable business insights and predictive intelligence.**
 
-## Project Overview
+ShopSense is an end-to-end analytics and machine learning platform built using the Brazilian Olist E-Commerce dataset. It combines SQL analytics, Python, Machine Learning, Deep Learning, NLP, FastAPI, Streamlit, and Power BI to analyze customer behavior, understand business performance, predict customer purchasing behavior, and extract insights from customer reviews.
 
-ShopSense focuses on understanding customer purchasing behavior, analyzing sales performance, identifying customer segments, predicting repeat purchases, and analyzing customer review sentiment.
+---
 
-The project demonstrates how data analytics and machine learning can support business decisions such as customer retention, marketing prioritization, and sales performance monitoring.
+## Project Highlights
 
-## Technology Stack
-
-| Area | Technologies |
+| Area | Implementation |
 |---|---|
-| Programming | Python |
-| Data Analysis | Pandas, NumPy |
-| Database | Oracle SQL |
-| Data Visualization | Matplotlib, Power BI |
-| Machine Learning | Scikit-learn |
-| Deep Learning | PyTorch |
-| NLP | TF-IDF, Logistic Regression |
-| API Development | FastAPI |
-| Model Storage | Joblib, PyTorch |
-| Version Control | Git, GitHub |
+| Data Analytics | SQL, Python, Pandas, NumPy |
+| Business Intelligence | Power BI – 4 interactive dashboard pages |
+| Customer Segmentation | RFM Analysis, K-Means Clustering |
+| Predictive Analytics | Repeat-Purchase / Customer Churn Prediction |
+| Deep Learning | PyTorch Neural Network |
+| Customer Lifetime Value | Regression-based CLV prediction |
+| Recommendation Analytics | Market Basket Analysis |
+| Natural Language Processing | TF-IDF, Sentiment Classification |
+| Model Integration | FastAPI |
+| Interactive Application | Streamlit |
 
-## Key Features
+## Dashboard Preview
 
-### 1. SQL Analytics
-- Database table creation and data management.
-- Sales and order analysis.
-- Customer analysis.
-- Cohort retention analysis.
-- Business performance queries.
+Explore the ShopSense Power BI dashboard, covering business performance, customer intelligence, sentiment analytics, and model evaluation.
 
-### 2. Exploratory Data Analysis
-- Data cleaning and preprocessing.
-- Missing-value analysis.
-- Monthly sales trends.
-- Order and delivery performance.
-- Top-performing product categories and states.
+**Dashboard:** [Download ShopSense Power BI Dashboard](Dashboard/ShopSense_Final.pbix)
 
-### 3. Customer Segmentation
-- RFM (Recency, Frequency, Monetary) analysis.
-- K-Means clustering.
-- Customer segmentation into business-oriented groups.
-- Segment distribution and cluster evaluation.
+**Note:** Open the `.pbix` file using Microsoft Power BI Desktop.
 
-### 4. Repeat-Purchase Prediction
-- Created customer-level historical purchase features.
-- Used Logistic Regression and Random Forest for comparison.
-- Evaluated models using precision, recall, F1-score, and Average Precision (PR-AUC).
-- Used customer ranking to identify high-priority marketing audiences.
+---
 
-**Selected Logistic Regression results:**
+## 1. Business Problem
+
+E-commerce businesses generate large amounts of transactional and customer feedback data. However, extracting useful information from this data is essential for making better business decisions.
+
+ShopSense addresses the following business questions:
+
+- Which products and categories generate the highest revenue?
+- Which customers are valuable, loyal, or at risk of becoming inactive?
+- Can historical purchasing behavior help identify future repeat-purchase behavior?
+- What is the estimated lifetime value of a customer?
+- Which products are frequently purchased together?
+- Are customer reviews positive or negative?
+- How can analytics and machine learning support better business decisions?
+
+## 2. Project Architecture
+
+The project follows an end-to-end workflow:
+
+```text
+        Olist E-Commerce Dataset
+                   |
+                   v
+          Data Processing
+                   |
+                   v
+       SQL Analytics & Python EDA
+                   |
+                   v
+          Feature Engineering
+                   |
+          +--------+---------+
+          |        |         |
+          v        v         v
+       Customer   Machine   NLP &
+      Segmentation Learning Sentiment
+          |        |         |
+          +--------+---------+
+                   |
+                   v
+          Model Evaluation
+                   |
+          +--------+---------+
+          |                  |
+          v                  v
+       FastAPI            Streamlit
+          |                  |
+          +--------+---------+
+                   |
+                   v
+             Power BI
+        Business Intelligence
+```
+
+## 3. Technical Implementation
+
+### A. SQL Analytics and Exploratory Data Analysis
+
+- Imported and analyzed the Brazilian Olist e-commerce dataset.
+- Worked with customers, orders, products, sellers, payments, and reviews.
+- Performed data cleaning, aggregation, joins, and business analysis using Oracle SQL.
+- Used Python, Pandas, and NumPy for data preprocessing and exploratory analysis.
+- Analyzed sales trends, customer purchasing patterns, order status, and product categories.
+
+### B. Customer Segmentation
+
+Implemented RFM (Recency, Frequency, Monetary) analysis to understand customer purchasing behavior.
+
+- Recency: How recently a customer purchased.
+- Frequency: How often a customer purchased.
+- Monetary: How much a customer spent.
+- Applied K-Means clustering to identify customer groups.
+- Interpreted segments such as Champions, Loyal Customers, Potential Loyalists, and Hibernating Customers.
+
+**K-Means silhouette score: 0.4946**
+
+### C. Repeat-Purchase / Customer Churn Prediction
+
+Developed a predictive workflow using historical customer purchasing behavior.
+
+Implemented features including:
+
+- Recency
+- Frequency
+- Monetary
+- Average Order Value
+- Purchase Diversity
+
+Models explored:
+- Logistic Regression
+- Random Forest
+- PyTorch Neural Network
+
+The objective is to identify customers with different future purchasing tendencies and support customer retention analysis.
+
+**Evaluation note:** Customer repeat-purchase prediction involves class imbalance. Precision-recall evaluation is therefore important, and model performance should be interpreted using the validation or test split and decision threshold being reported.
+
+### D. Customer Lifetime Value Prediction
+
+Developed a regression-based approach to estimate customer lifetime value using historical purchasing information.
+
+**Model evaluation:**
 
 | Metric | Result |
 |---|---:|
-| PR-AUC | 0.0177 |
-| Top 1% customer precision | 4.86% |
-| Top 5% customer precision | 2.08% |
-| Top 10% customer precision | 1.55% |
+| MAE | 2.198 |
+| RMSE | 18.261 |
+| R² Score | -0.026 |
 
-The model addresses an imbalanced prediction problem. Its primary business application is ranking customers for targeted marketing rather than making highly certain individual predictions.
+The negative R² indicates that the current model does not explain the target variability sufficiently well. This is an identified area for further improvement.
 
-### 5. Customer Lifetime Value Analysis
-- Customer-level lifetime value estimation.
-- Random Forest regression.
-- Evaluation using MAE, RMSE, and R².
+### E. Market Basket Analysis
 
-**Model evaluation:**
-- MAE: 2.20
-- RMSE: 18.26
-- R²: -0.026
+Applied association rule mining to identify product purchasing relationships.
 
-The current CLV model has limited predictive performance and is retained as an exploratory modeling component.
+Analyzed:
+- Product combinations
+- Support
+- Confidence
+- Lift
 
-### 6. Market Basket Analysis
-- Analyzed product combinations.
-- Generated association rules.
-- Evaluated support, confidence, and lift.
-- Identified potential cross-selling opportunities.
+Example association:
 
-### 7. Customer Review Sentiment Analysis
-- Text preprocessing.
-- TF-IDF feature extraction.
-- Logistic Regression classification.
-- Positive and negative sentiment prediction.
+`casa_conforto → cama_mesa_banho`
 
-**Model accuracy:** Approximately 93%.
+| Metric | Result |
+|---|---:|
+| Support | 0.000446 |
+| Confidence | 0.1097 |
+| Lift | 1.1414 |
 
-### 8. PyTorch
-- Implemented a neural network for repeat-purchase prediction.
-- Used class weighting to address class imbalance.
-- Compared model performance using Average Precision.
+These relationships can help explore cross-selling and product recommendation opportunities.
 
-### 9. FastAPI
-Created REST API endpoints for machine learning predictions.
+### F. Customer Review Sentiment Analysis
 
-| Method | Endpoint | Purpose |
-|---|---|---|
-| GET | `/` | API information |
-| GET | `/health` | Health check |
-| POST | `/predict/repeat-purchase` | Repeat-purchase prediction |
-| POST | `/predict/sentiment` | Review sentiment prediction |
+Developed an NLP-based sentiment classification model to analyze customer reviews.
 
-Interactive API documentation is available through `/docs` when the API is running.
+Implementation:
+- Review text preprocessing
+- TF-IDF vectorization
+- Logistic Regression classification
+- Positive and negative sentiment analysis
 
-### 10. Power BI Dashboard
+**Dataset and performance:**
 
-The interactive Power BI dashboard presents important business KPIs and sales insights.
+| Metric | Result |
+|---|---:|
+| Labeled reviews | 37,420 |
+| Positive reviews | 26,530 |
+| Negative reviews | 10,890 |
+| Model accuracy | 92.64% |
 
-**Dashboard highlights:**
-- Total revenue
-- Customer and order metrics
-- Estimated profit
-- Monthly revenue trends
-- Order status distribution
-- Top product categories
-- Top revenue-generating states
+The labeled dataset uses review scores to derive sentiment categories; neutral reviews are excluded from this binary classification.
 
-![ShopSense Power BI Dashboard Preview](Dashboard/ShopSense_Dashboard_Preview.jpg)
+### G. Deep Learning with PyTorch
 
-[View Power BI Dashboard File](Dashboard/Shoopsense.pbix)
+Implemented a feed-forward neural network for customer purchasing behavior prediction.
 
-## Key Business Insights
+The implementation includes:
+- Tensor operations
+- Neural network layers
+- ReLU activation
+- Binary classification output
+- Class imbalance handling
+- Model training and evaluation
+
+This demonstrates practical application of PyTorch within the ShopSense project.
+
+## 4. Power BI Business Intelligence Dashboard
+
+Created four interactive Power BI dashboard pages to present business performance, customer insights, sentiment analysis, and machine learning results.
+
+### Dashboard 1 – Business Overview
+
+- Total Revenue
+- Total Orders
+- Total Customers
+- Delivery Rate
+- Monthly Revenue Trend
+- Top Product Categories
+- Revenue by State
+
+### Dashboard 2 – Sentiment AI
+
+- Total Reviews
+- Positive and Negative Reviews
+- Sentiment Distribution
+- Monthly Sentiment Trends
+- Review Insights
+- Model Accuracy
+
+### Dashboard 3 – Customer Intelligence
+
+- Customer Segmentation
+- Repeat Customer Analysis
+- Cohort Retention Analysis
+- Historical Customer Lifetime Value
+- Customer Purchase Frequency
+- Customer Spending Insights
+
+### Dashboard 4 – Model Lab
+
+- Machine Learning Model Performance
+- Churn Model Evaluation
+- Precision and Recall Analysis
+- Feature Importance
+- Model Comparison and Insights
+
+## 5. Key Business Insights
+
+Based on the processed e-commerce dataset:
 
 | Business Metric | Result |
 |---|---:|
 | Total Revenue | R$13.22 Million |
 | Total Customers | 93,358 |
 | Delivered Order Rate | 97.02% |
-| Top Revenue State | São Paulo |
-| Top State Revenue | R$5.07 Million |
-| Top Product Category | Health & Beauty |
-| Top Category Revenue | R$1.23 Million |
+| Revenue from São Paulo (SP) | R$5.07 Million |
+| Top Revenue Category | Health & Beauty |
+| Health & Beauty Revenue | R$1.23 Million |
 
-These metrics are based on the project's processed dataset and analysis.
+Additional customer analysis identified:
 
-## Project Structure
+- Approximately 3% of customers made repeat purchases in the analyzed dataset.
+- Hibernating customers represented the largest RFM segment.
+- Customer segmentation revealed distinct purchasing behavior patterns.
+
+These findings help identify opportunities for customer retention, customer engagement, and revenue growth.
+
+## 6. FastAPI Integration
+
+Integrated machine learning models with FastAPI to expose prediction functionality through REST API endpoints.
+
+Implemented functionality includes:
+- API health checking
+- Customer purchasing behavior prediction
+- Customer review sentiment prediction
+
+Run the API locally:
+
+```bash
+uvicorn api.main:app --reload --host 0.0.0.0 --port 8000
+```
+
+API documentation:
+
+`http://localhost:8000/docs`
+
+## 7. Streamlit Application
+
+Developed an interactive Streamlit application to make ShopSense analytics and prediction functionality accessible through a user interface.
+
+Run locally:
+
+```bash
+streamlit run dashboard/app.py
+```
+
+Open:
+
+`http://localhost:8501`
+
+## 8. Technology Stack
+
+| Category | Technologies |
+|---|---|
+| Programming | Python |
+| Database | Oracle SQL |
+| Data Analysis | Pandas, NumPy |
+| Visualization | Matplotlib, Power BI |
+| Machine Learning | Scikit-learn |
+| Deep Learning | PyTorch |
+| NLP | TF-IDF, Logistic Regression |
+| API Development | FastAPI |
+| Application | Streamlit |
+| Model Persistence | Joblib, PyTorch |
+| Version Control | Git, GitHub |
+
+## 9. Project Structure
 
 ```text
 ShopSense/
 │
-├── Dashboard/
-│   ├── Shoopsense.pbix
-│   └── ShopSense_Dashboard_Preview.jpg
-│
 ├── api/
 │   └── main.py
 │
+├── dashboard/
+│   └── app.py
+│
+├── Dashboard/
+│   └── ShopSense_Final.pbix
+│
+├── data/
+│   ├── raw/
+│   └── processed/
+│
+├── models/
+│
 ├── reports/
-│   └── figures/
 │
 ├── sql/
-│   ├── connection.sql
-│   ├── table_creation.sql
-│   ├── cohort_analysis.sql
-│   └── table anlysis.sql
 │
 ├── src/
-│   ├── evaluation/
+│   ├── data/
 │   ├── features/
-│   ├── models/
-│   └── utils/
+│   └── models/
 │
 ├── requirements.txt
 ├── README.md
 └── .gitignore
 ```
 
-## Installation and Setup
+*The structure above describes the main project areas. Individual files and subfolders may vary.*
 
-### 1. Clone the Repository
+## 10. Installation and Setup
+
+### Prerequisites
+
+- Python 3.10 or later (use a compatible environment for the installed dependencies)
+- Oracle Database / Oracle SQL environment for SQL workflows
+- Git
+- Microsoft Power BI Desktop for the dashboard
+
+### Step 1 – Clone the Repository
 
 ```bash
 git clone https://github.com/abhishekkokate221-jpg/ShopSense.git
 cd ShopSense
 ```
 
-### 2. Create a Virtual Environment
+### Step 2 – Create a Virtual Environment
 
 ```bash
 python -m venv .venv
@@ -185,73 +368,94 @@ python -m venv .venv
 
 Activate it:
 
-**Windows:**
-```bash
-.venv\Scripts\activate
-```
+**Linux / WSL**
 
-**Linux / WSL:**
 ```bash
 source .venv/bin/activate
 ```
 
-### 3. Install Dependencies
+**Windows**
+
+```bash
+.venv\Scripts\activate
+```
+
+### Step 3 – Install Dependencies
 
 ```bash
 pip install -r requirements.txt
 ```
 
-### 4. Database Setup
+### Step 4 – Prepare the Dataset
 
-- Install Oracle Database and SQL Developer.
-- Configure the database connection using the SQL scripts in the `sql/` folder.
-- Create the required tables.
-- Import the Olist dataset before running SQL analysis.
+Download the Brazilian Olist E-Commerce dataset and place the required files in the appropriate data directories.
 
-### 5. Run the FastAPI Application
+Configure database credentials and data paths according to your local environment.
 
-After generating or obtaining the required trained model files in the local `models/` directory, run:
+### Step 5 – Run the Application
+
+Start the API:
 
 ```bash
 uvicorn api.main:app --reload
 ```
 
-Open the interactive API documentation:
+Start the Streamlit application in another terminal:
 
-```text
-http://127.0.0.1:8000/docs
+```bash
+streamlit run dashboard/app.py
 ```
 
-**Note:** Raw and processed datasets, virtual environments, and trained model artifacts are excluded from GitHub. The required datasets and model files must be prepared locally before running the complete project.
+**Important:** Raw datasets, processed datasets, and trained model artifacts are not included in the repository. Prepare the required data and model files before running prediction functionality.
 
-## Dataset
+## 11. Dataset
 
-**Source:** Brazilian Olist E-Commerce Public Dataset.
+**Source:** Brazilian Olist E-Commerce Public Dataset
 
 The dataset contains information about:
 - Customers
 - Orders
+- Order items
 - Products
 - Sellers
 - Payments
-- Order items
 - Customer reviews
+- Product categories
 
-The dataset was used for SQL analysis, customer behavior analysis, machine learning, and business intelligence.
+The project uses this data to perform business analytics, customer behavior analysis, predictive modeling, and sentiment analysis.
 
-## Future Improvements
+## 12. Limitations and Future Improvements
 
-- Improve repeat-purchase prediction performance.
-- Improve customer lifetime value estimation.
-- Expand model evaluation and testing.
-- Add automated model monitoring.
+Current project limitations and potential improvements include:
 
-## Author
+- Improve repeat-purchase prediction performance under class imbalance.
+- Improve CLV regression performance through feature engineering and model evaluation.
+- Explore more advanced customer retention strategies.
+- Improve product recommendation quality using additional behavioral signals.
+- Enhance API deployment and application integration.
+- Expand model monitoring and evaluation.
+
+## 13. What This Project Demonstrates
+
+ShopSense demonstrates practical experience in:
+
+- Working with relational databases and SQL analytics.
+- Cleaning and analyzing real-world datasets.
+- Performing exploratory data analysis and feature engineering.
+- Building and evaluating machine learning models.
+- Applying NLP and deep learning techniques.
+- Developing REST APIs for model integration.
+- Building interactive business intelligence dashboards.
+- Communicating analytical findings through business insights.
+
+## 14. Author
 
 **Abhishek Kokate**
 
-GitHub: https://github.com/abhishekkokate221-jpg
+BSc Computer Science Graduate | Aspiring Data Scientist & Machine Learning Engineer
+
+GitHub: [abhishekkokate221-jpg](https://github.com/abhishekkokate221-jpg)
 
 ---
 
-**Project:** ShopSense – E-Commerce Analytics & Machine Learning Platform
+**ShopSense – Turning E-Commerce Data into Business Intelligence and Predictive Insights.**
